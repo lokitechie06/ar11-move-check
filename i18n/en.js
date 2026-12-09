@@ -1,6 +1,7 @@
 /* English strings. Keys and {placeholders} must match i18n/en.js. Run: node tests/check.js */
 var AR11_STR = (typeof AR11_STR !== "undefined" && AR11_STR) || {};
 AR11_STR.en = {
+  "draft": "Draft for review. The rules in this tool have not yet been checked by an immigration attorney. Do not rely on it yet.",
   "notice": "Community tool. Not a government website and not legal advice.",
   "intro": "Answer a few questions to see if you need to report a new address to USCIS, by when, and how. Nothing you enter leaves this page.",
   "step_q": "Question {n}",

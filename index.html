@@ -28,6 +28,8 @@ a{color:var(--accent)}
 .langs{display:flex;flex-wrap:wrap;gap:.4rem}
 .langs button{font:inherit;font-size:.9375rem;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:1rem;padding:.3rem .8rem;min-height:2.25rem}
 .langs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.draft{background:var(--crit-bg);color:var(--crit);border:2px solid var(--crit);border-radius:.5rem;padding:.6rem .8rem;font-weight:700;margin:0}
+.draft[hidden]{display:none}
 .notice{background:var(--warn-bg);color:var(--warn);border-radius:.5rem;padding:.6rem .8rem;font-size:.9375rem;font-weight:700;margin:0}
 header h1{font-size:2rem}
 header p{margin:.4rem 0 0;color:var(--muted)}
@@ -39,6 +41,7 @@ header p{margin:.4rem 0 0;color:var(--muted)}
   <button type="button" id="lang-te" data-lang="te" lang="te" aria-pressed="false">తెలుగు</button>
   <button type="button" id="lang-zh" data-lang="zh" lang="zh-Hans" aria-pressed="false">中文</button>
 </nav>
+<p class="draft" id="t-draft">Draft for review. The rules in this tool have not yet been checked by an immigration attorney. Do not rely on it yet.</p>
 <p class="notice" id="t-notice">Community tool. Not a government website and not legal advice.</p>
 <header>
   <h1>AR-11 Move Check</h1>

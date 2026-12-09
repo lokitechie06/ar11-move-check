@@ -30,9 +30,10 @@ function setLang(code, keepFocus){
   document.documentElement.lang = HTML_LANG[lang];
   try { localStorage.setItem("ar11-lang", lang); } catch(e){}
   [].forEach.call(document.querySelectorAll("#langs button"), function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false"); });
-  var map = {"t-notice":"notice","t-intro":"intro","t-facts-h":"facts_h","t-fact1":"fact1","t-fact2":"fact2","t-fact3":"fact3","t-foot-trans":"foot_trans","t-foot-src":"foot_src","t-src1":"src1","t-src2":"src2","t-foot-caveat":"foot_caveat","t-foot-help":"foot_help","t-legal-dir":"l_legal_dir"};
+  var map = {"t-draft":"draft","t-notice":"notice","t-intro":"intro","t-facts-h":"facts_h","t-fact1":"fact1","t-fact2":"fact2","t-fact3":"fact3","t-foot-trans":"foot_trans","t-foot-src":"foot_src","t-src1":"src1","t-src2":"src2","t-foot-caveat":"foot_caveat","t-foot-help":"foot_help","t-legal-dir":"l_legal_dir"};
   for(var id in map) document.getElementById(id).textContent = t(map[id]);
   document.getElementById("t-foot-rules").textContent = t("foot_rules", {v:RULES.version, date:fmt(parseDate(RULES.lastChecked))});
+  document.getElementById("t-draft").hidden = !!RULES.reviewed;
   render(false);
 }
 

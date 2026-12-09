@@ -1,6 +1,7 @@
 /* Spanish strings. Keys and {placeholders} must match i18n/en.js. Run: node tests/check.js */
 var AR11_STR = (typeof AR11_STR !== "undefined" && AR11_STR) || {};
 AR11_STR.es = {
+  "draft": "Borrador en revisión. Un abogado de inmigración aún no ha verificado las reglas de esta herramienta. No se base en ella todavía.",
   "notice": "Herramienta comunitaria. No es un sitio web del gobierno ni asesoría legal.",
   "intro": "Responda unas preguntas para saber si debe informar a USCIS de su nueva dirección, antes de qué fecha y cómo. Nada de lo que escriba sale de esta página.",
   "step_q": "Pregunta {n}",

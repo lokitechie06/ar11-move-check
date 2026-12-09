@@ -1,6 +1,7 @@
 /* Chinese (Simplified) strings. Keys and {placeholders} must match i18n/en.js. Run: node tests/check.js */
 var AR11_STR = (typeof AR11_STR !== "undefined" && AR11_STR) || {};
 AR11_STR.zh = {
+  "draft": "审核中的草稿。本工具的规则尚未经移民律师核对，请暂时不要以此为准。",
   "notice": "这是社区工具，不是政府网站，也不构成法律意见。",
   "intro": "回答几个问题，了解您是否需要向 USCIS 报告新地址、截止日期以及办理方法。您填写的内容不会离开本页面。",
   "step_q": "第 {n} 题",
