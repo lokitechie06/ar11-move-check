@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR-11 Move Check</title>
+<meta name="description" content="Free community tool: check whether you need to report a new address to USCIS, by when, and how. Not a government website. Not legal advice.">
+<style>
+/* Plan: one narrow column, one question per screen, verdict first on the result. Legibility over decoration. */
+:root{--bg:#f3f6f4;--surface:#ffffff;--ink:#16211e;--muted:#55635f;--line:#cfd8d4;--accent:#0c6b5a;--accent-ink:#ffffff;--warn:#8a5200;--warn-bg:#fdf1dc;--crit:#a3261c;--crit-bg:#fbe6e3;--ok-bg:#dff1ea;
+--display:"Trebuchet MS","Noto Sans Devanagari","Noto Sans Telugu","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--body:Verdana,"Noto Sans Devanagari","Noto Sans Telugu","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101715;--surface:#18221f;--ink:#e9f0ed;--muted:#a3b2ad;--line:#31403b;--accent:#5fd0b8;--accent-ink:#06231d;--warn:#f2be6b;--warn-bg:#3a2c12;--crit:#ff9c90;--crit-bg:#3d1b17;--ok-bg:#17352d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101715;--surface:#18221f;--ink:#e9f0ed;--muted:#a3b2ad;--line:#31403b;--accent:#5fd0b8;--accent-ink:#06231d;--warn:#f2be6b;--warn-bg:#3a2c12;--crit:#ff9c90;--crit-bg:#3d1b17;--ok-bg:#17352d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 var(--body)}
+html:lang(hi) body,html:lang(te) body{line-height:1.75}
+.wrap{max-width:40rem;margin:0 auto;padding:1.25rem 1rem 3rem;display:flex;flex-direction:column;gap:1.25rem}
+h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0;text-wrap:balance}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.langs{display:flex;flex-wrap:wrap;gap:.4rem}
+.langs button{font:inherit;font-size:.9375rem;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:1rem;padding:.3rem .8rem;min-height:2.25rem}
+.langs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.notice{background:var(--warn-bg);color:var(--warn);border-radius:.5rem;padding:.6rem .8rem;font-size:.9375rem;font-weight:700;margin:0}
+header h1{font-size:2rem}
+header p{margin:.4rem 0 0;color:var(--muted)}
+</style>
+<nav class="langs" id="langs" aria-label="Language">
+  <button type="button" id="lang-en" data-lang="en" lang="en" aria-pressed="true">English</button>
+  <button type="button" id="lang-es" data-lang="es" lang="es" aria-pressed="false">Español</button>
+  <button type="button" id="lang-hi" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button>
+  <button type="button" id="lang-te" data-lang="te" lang="te" aria-pressed="false">తెలుగు</button>
+  <button type="button" id="lang-zh" data-lang="zh" lang="zh-Hans" aria-pressed="false">中文</button>
+</nav>
+<p class="notice" id="t-notice">Community tool. Not a government website and not legal advice.</p>
+<header>
+  <h1>AR-11 Move Check</h1>
+  <p id="t-intro">Answer a few questions to see if you need to report a new address to USCIS, by when, and how. Nothing you enter leaves this page.</p>
+</header>
+
+<style>
+.card{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1.1rem;display:flex;flex-direction:column;gap:.9rem}
+.progress{height:.35rem;background:var(--line);border-radius:1rem;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);width:14%;transition:width .2s}
+.step-label{font-size:.875rem;color:var(--muted);margin:0}
+.card h2{font-size:1.375rem}
+.help{margin:0;color:var(--muted);font-size:.9688rem}
+.opts{display:flex;flex-direction:column;gap:.55rem}
+.card button{font:inherit;cursor:pointer}
+.opt{text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:.6rem;padding:.75rem .9rem;min-height:3rem}
+.opt:hover{border-color:var(--accent)}
+.opt small{display:block;color:var(--muted);font-size:.875rem}
+.datebox{border:2px solid var(--line);border-radius:.6rem;padding:.75rem .9rem;display:flex;flex-direction:column;gap:.55rem}
+.datebox label{font-weight:700}
+input[type=date]{font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--ink);max-width:14rem}
+.primary{background:var(--accent);color:var(--accent-ink);border:0;border-radius:.6rem;padding:.7rem 1rem;font-weight:700;min-height:3rem}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.link-btn{background:none;border:0;color:var(--accent);padding:.4rem 0;text-decoration:underline;align-self:flex-start}
+.row{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center}
+.pill{display:inline-block;align-self:flex-start;font-weight:700;font-size:.875rem;padding:.25rem .7rem;border-radius:1rem}
+.pill.required{background:var(--warn-bg);color:var(--warn)}
+.pill.overdue{background:var(--crit-bg);color:var(--crit)}
+.pill.clear{background:var(--ok-bg);color:var(--accent)}
+.deadline{border-left:.3rem solid var(--warn);background:var(--warn-bg);border-radius:.4rem;padding:.7rem .9rem}
+.deadline.overdue{border-color:var(--crit);background:var(--crit-bg)}
+.deadline b{display:block;font-family:var(--display);font-size:1.5rem;font-variant-numeric:tabular-nums}
+.card h3{font-size:1.0625rem;margin-top:.3rem}
+.card ol,.card ul{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:.45rem}
+.status{margin:0;font-size:.9375rem;color:var(--muted);min-height:1.4em}
+</style>
+<main class="card" id="wizard" aria-live="polite">
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <p class="step-label" id="step-label">Question 1</p>
+  <h2 id="q-title" tabindex="-1">Are you a U.S. citizen or U.S. national?</h2>
+  <div class="opts" id="q-body">
+    <noscript>This tool needs JavaScript. You can read the official instructions at uscis.gov/addresschange.</noscript>
+  </div>
+</main>
+
+<style>
+.facts{display:flex;flex-direction:column;gap:.6rem}
+.facts h2{font-size:1.125rem}
+.facts ul{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:.4rem}
+footer{font-size:.875rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem;display:flex;flex-direction:column;gap:.5rem}
+footer p{margin:0}
+footer p:empty{display:none}
+</style>
+<section class="facts">
+  <h2 id="t-facts-h">Three things that trip people up</h2>
+  <ul>
+    <li id="t-fact1">A mail-forwarding request with the Postal Service does not update USCIS.</li>
+    <li id="t-fact2">Nobody but you can see the address USCIS has on file. No app or website can look it up for you, including this one.</li>
+    <li id="t-fact3">Each noncitizen in a household reports their own move.</li>
+  </ul>
+</section>
+
+<footer>
+  <p id="t-foot-trans"></p>
+  <p id="t-foot-rules"></p>
+  <p><span id="t-foot-src">Sources:</span> <a id="t-src1" href="https://www.uscis.gov/addresschange">USCIS: How to Change Your Address</a> · <a id="t-src2" href="https://www.murthy.com/2026/12/09/newsflash-uscis-updates-policy-manual-on-change-of-address-requirements-and-penalties/">Law-firm summary of USCIS Policy Alert PA-2026-19</a></p>
+  <p id="t-foot-caveat">The January 8, 2027 rules here come from that summary and have not yet been checked against the Policy Manual text or reviewed by an attorney.</p>
+  <p><span id="t-foot-help">Immigration rules change and your case may have details this tool doesn't ask about. For advice on your situation, find a nonprofit here:</span> <a id="t-legal-dir" href="https://www.immigrationadvocates.org/legaldirectory/">National immigration legal services directory</a></p>
+</footer>
+</div>
+
+<script src="i18n/en.js"></script>
+<script src="i18n/es.js"></script>
+<script src="i18n/hi.js"></script>
+<script src="i18n/te.js"></script>
+<script src="i18n/zh.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
